@@ -1,0 +1,46 @@
+
+#include <iostream>
+#include <vector>
+#include <cassert>
+#include <cstddef>
+
+template <typename T>
+class MaxHeap
+{
+private:
+    std::vector<T> heap;
+
+    size_t parent(size_t i) const
+    {
+        return (i - 1) / 2;
+    }
+
+    size_t leftChild(size_t i) const
+    {
+        return 2 * i + 1;
+    }
+
+    size_t rightChild(size_t i) const
+    {
+        return 2 * i + 2;
+    }
+
+public:
+    MaxHeap() = default;
+};
+
+int main()
+{
+    std::vector<int> data = {50, 30, 20, 10, 5};
+
+    size_t i = 1;
+
+    assert((i - 1) / 2 == 0);
+    assert(2 * i + 1 == 3);
+    assert(2 * i + 2 == 4);
+
+    std::cout << "All tests passed!" << std::endl;
+
+    return 0;
+}
+
