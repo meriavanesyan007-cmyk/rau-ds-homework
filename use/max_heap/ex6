@@ -1,0 +1,30 @@
+#include <vector>
+#include <cstddef>
+
+template <typename T>
+class MaxHeap
+{
+private:
+    std::vector<T> heap;
+
+public:
+    const T& top() const
+    {
+        return heap[0];
+    }
+
+    size_t size() const
+    {
+        return heap.size();
+    }
+
+    bool empty() const
+    {
+        return heap.empty();
+    }
+
+    void clear()
+    {
+        heap.clear();
+    }
+};
