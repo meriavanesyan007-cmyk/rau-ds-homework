@@ -31,12 +31,12 @@ private:
             size_t largest = leftChild(i);
 
             if (rightChild(i) < heap.size() &&
-                heap[rightChild(i)] > heap[largest])
+                heap[largest] < heap[rightChild(i)])
             {
                 largest = rightChild(i);
             }
 
-            if (heap[i] >= heap[largest])
+            if (!(heap[i] < heap[largest]))
             {
                 break;
             }
