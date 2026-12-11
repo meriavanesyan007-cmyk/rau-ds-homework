@@ -1,0 +1,60 @@
+#include <vector>
+#include <cstddef>
+
+template <typename T>
+class MaxHeap
+{
+private:
+    std::vector<T> heap;
+
+    size_t leftChild(size_t i) const
+    {
+        return 2 * i + 1;
+    }
+
+    size_t rightChild(size_t i) const
+    {
+        return 2 * i + 2;
+    }
+
+    void siftDown(size_t i)
+    {
+        while (leftChild(i) < heap.size())
+        {
+            size_t largest = leftChild(i);
+
+            if (rightChild(i) < heap.size() &&
+                heap[largest] < heap[rightChild(i)])
+            {
+                largest = rightChild(i);
+            }
+
+            if (!(heap[i] < heap[largest]))
+            {
+                break;
+            }
+
+            T temp = heap[i];
+            heap[i] = heap[largest];
+            heap[largest] = temp;
+
+            i = largest;
+        }
+    }
+
+public:
+    MaxHeap(const std::vector<T>& data)
+    {
+        heap = data;
+
+        if (heap.size() < 2)
+        {
+            return;
+        }
+
+        for (size_t i = heap.size() / 2; i > 0; i--)
+        {
+            siftDown(i - 1);
+        }
+    }
+};
