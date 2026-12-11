@@ -1,0 +1,32 @@
+
+#include <vector>
+#include <utility>
+#include <cstddef>
+
+template <typename T>
+class MaxHeap
+{
+private:
+    std::vector<T> heap;
+
+    size_t parent(size_t i) const
+    {
+        return (i - 1) / 2;
+    }
+
+    void siftUp(size_t i)
+    {
+        while (i > 0 && heap[parent(i)] < heap[i])
+        {
+            std::swap(heap[i], heap[parent(i)]);
+            i = parent(i);
+        }
+    }
+
+public:
+    void push(const T& value)
+    {
+        heap.push_back(value);
+        siftUp(heap.size() - 1);
+    }
+};
