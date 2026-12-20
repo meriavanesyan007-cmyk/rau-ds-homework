@@ -1,3 +1,58 @@
+#include <iostream>
+#include <vector>
+#include <list>
+#include <functional>
+#include <cstddef>
+
+template <typename T, typename Hash = std::hash<T>>
+class HashSet
+{
+private:
+    using Element = T;
+    using Bucket = std::list<Element>;
+
+    std::vector<Bucket> table;
+    Hash hasher;
+    size_t num_buckets;
+
+    size_t getBucketIndex(const T& element) const;
+
+public:
+    explicit HashSet(size_t initial_buckets = 101);
+
+    bool contains(const T& element) const;
+    void insert(const T& element);
+};
+
+template <typename T, typename Hash>
+HashSet<T, Hash>::HashSet(size_t initial_buckets)
+{
+    num_buckets = initial_buckets;
+    table.resize(num_buckets);
+}
+
+template <typename T, typename Hash>
+size_t HashSet<T, Hash>::getBucketIndex(const T& element) const
+{
+    return hasher(element) % num_buckets;
+}
+
+template <typename T, typename Hash>
+bool HashSet<T, Hash>::contains(const T& element) const
+{
+    size_t index = getBucketIndex(element);
+
+    for (const auto& item : table[index])
+    {
+        if (item == element)
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 template <typename T, typename Hash>
 void HashSet<T, Hash>::insert(const T& element)
 {
@@ -7,6 +62,12 @@ void HashSet<T, Hash>::insert(const T& element)
     }
 
     size_t index = getBucketIndex(element);
-
     table[index].push_back(element);
+}
+
+int main()
+{
+    HashSet<int> numbers;
+
+    return 0;
 }
