@@ -1,0 +1,12 @@
+template <typename T, typename Hash>
+void HashSet<T, Hash>::insert(const T& element)
+{
+    if (contains(element))
+    {
+        return;
+    }
+
+    size_t index = getBucketIndex(element);
+
+    table[index].push_back(element);
+}
